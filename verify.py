@@ -1,4 +1,4 @@
-"""Standalone finite audits for PROOF.md. No external data or packages.
+"""Standalone finite audits for the paper. No external data or packages.
 
 Run using OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 The analytic theorem does not depend on these finite enumerations.

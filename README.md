@@ -34,10 +34,14 @@ The standalone program uses Python 3.8 or later and the standard library. Keep a
 
 The program examines 33,867 labeled graphs through six vertices and tests matching-preserving switches, sampling inequalities, singleton estimates and competing repair requests. On four vertices it checks 24,576 signed Hall configurations and constructs matchings in all 18,928 passing cases. It also checks the directed five-cycle and all 90 balanced orientations of the complete bipartite graph $K_{4,4}$.
 
-The numerical checks cover selected constants. The switching budgets, reserve sum, small-set exponent and geometric comparison in the repair argument are justified in Sections 3, 5 and 8. The asymptotic estimates and existence results are analytic. The script is self-contained. Its opening reference to `PROOF.md` refers to the proof presented in the paper, whose equations (1)–(17) retain the same numbering.
+The numerical checks cover selected constants. The switching budgets, reserve sum, small-set exponent and geometric comparison in the repair argument are justified in Sections 3, 5 and 8. The asymptotic estimates and existence results are analytic. The script is self-contained.
 
 ## Citation and correspondence
 
 Peiwei Wu and Qian Peng. *The sharp logarithmic term in maximum star arboricity*. Preprint, December 28, 2026. See [CITATION.cff](CITATION.cff) for the accompanying software citation.
 
 Correspondence should be addressed to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
+
+## Lean 4 Companion Archive (`v1.0.1`)
+
+`star-arboricity-lean4-v101.tar.gz` provides a partial Stage-1 Lean 4 formalization archive covering verified structural components of the manuscript (zero `sorry`, standard axioms only); the complete analytic proof remains in `main.tex` / `main.pdf`.

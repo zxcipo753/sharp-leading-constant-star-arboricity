@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint by Peiwei Wu and Qian Peng when using the accompanying verification program."
 type: software
 title: "The sharp logarithmic term in maximum star arboricity"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/sharp-leading-constant-star-arboricity"
 authors:
