@@ -1,0 +1,14 @@
+{
+  "title": "The sharp logarithmic term in maximum star arboricity",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "license": "cc-by-4.0",
+  "description": "<p>The maximum star arboricity of finite simple graphs of maximum degree at most D is ⌈D/2⌉ + (1/2) ln D + O(ln ln D). The leading correction persists for D-regular bipartite graphs of arbitrarily prescribed girth. If each pair of distinct vertices has at most D/(ln D)⁷ common neighbors, the upper bound improves to ⌈D/2⌉ + (1/2) ln D + O(1).</p><p>Matching edges to leaf positions at either endpoint and repairing rare colors give the upper bounds. For prescribed balanced orientations of 2r-regular graphs, the worst case is r + ln r + O(ln ln r) when each arc points from a leaf to a center.</p>",
+  "keywords": ["star arboricity", "star forests", "domination", "regular bipartite graphs", "directed star arboricity"]
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Peiwei Wu and Qian Peng when using the accompanying verification program."
+type: software
+title: "The sharp logarithmic term in maximum star arboricity"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/sharp-leading-constant-star-arboricity"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+license: CC-BY-4.0

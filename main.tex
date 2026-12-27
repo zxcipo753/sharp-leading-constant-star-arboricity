@@ -1,0 +1,902 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9.25in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={The sharp logarithmic term in maximum star arboricity},
+  pdfauthor={Peiwei Wu and Qian Peng}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sa}{\operatorname{sa}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title{The sharp logarithmic term in\\ maximum star arboricity}
+\author{Peiwei Wu \quad and \quad Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M(D)$ be the largest star arboricity among
+simple graphs of maximum degree at most $D$. We prove
+\[
+ M(D)=\ceil{D/2}+\tfrac12\ln D+O(\ln\ln D).
+\]
+The same leading correction holds for regular bipartite graphs of
+arbitrarily prescribed girth. The upper bound comes from matching
+edges to leaf positions at either endpoint and repairing rare colors
+with one extra center color per vertex. If every pair of vertices has
+at most $D/(\ln D)^7$ common neighbors, a redistribution of the
+matching weights gives the upper bound $\ceil{D/2}+\tfrac12\ln D+O(1)$.
+For $2r$-regular graphs with the leaf of each edge prescribed by a
+balanced orientation, the worst case is $r+\ln r+O(\ln\ln r)$.
+\end{abstract}
+
+\section{Introduction}
+
+In a partition of a graph into star forests, a vertex can serve as a leaf
+at most once in each forest. In a $D$-regular graph the average number
+of times a vertex serves as a leaf is $D/2$, since each edge has exactly
+one leaf. How many additional forests are needed to allow enough
+vertices to act as centers?
+
+All graphs are finite and simple, except for intermediate multigraphs
+used in the lower bound. A star forest consists of vertex-disjoint stars
+and isolated vertices. Either endpoint of a one-edge star can be chosen
+as its center. The \emph{star arboricity} $\sa(G)$ is the least number
+of star forests partitioning $E(G)$. Covering gives the same minimum,
+since one can delete repeated edges. Write
+\[
+ M(D)=\max_{\Delta(G)\le D}\sa(G),\qquad A(D)=\ceil{D/2}.
+\]
+For $D\ge1$ one can require maximum degree exactly $D$ by adjoining a
+disjoint $D$-edge star. We use natural logarithms unless a base is indicated.
+
+Algor and Alon~\cite{AA} exhibited $D$-regular graphs that require
+$D/2+\Omega(\ln D)$ forests. Alon, McDiarmid and Reed~\cite{AMR}
+proved the upper bound $a(G)+O(\ln\Delta(G))$, where $a(G)$ is ordinary
+arboricity. In particular $M(D)\le A(D)+O(\ln D)$, since the
+Nash-Williams formula recalled in~\cite{AMR} gives $a(G)\le\ceil{(D+1)/2}$.
+Indeed, on $h\ge2$ vertices the edge count is at most
+$h\min\{D,h-1\}/2\le (D+1)(h-1)/2$. These bounds leave the coefficient of
+the additive logarithm undetermined.
+
+The obstruction in~\cite{AA} suggests a candidate coefficient. If every
+dominating set occupies a fraction $\alpha$ or more of the vertices,
+a forest can use at most a fraction $1-\alpha$ as leaves. At density
+$\alpha\sim(\ln D)/D$, the resulting lower bound $D/(2(1-\alpha))$
+has first correction $\tfrac12\ln D$. The upper bound has to realize
+essentially this efficiency in all the forests of a single partition.
+
+\begin{theorem}\label{thm:main}
+As $D\to\infty$ through integers,
+\[
+ \tfrac12\ln D-\ln\ln D-O(1)
+ \ \le\ M(D)-A(D)\ \le\
+ \tfrac12\ln D+\tfrac12\ln\ln D+O(1).
+\]
+Consequently
+\[
+ \lim_{D\to\infty}\frac{M(D)-A(D)}{\ln D}=\frac12.
+\]
+If $\Delta(G)\le D$ and every two distinct vertices have at most
+$D/(\ln D)^7$ common neighbors, then
+$\sa(G)\le A(D)+\tfrac12\ln D+O(1)$.
+The lower bound and limit hold even when the maximum is restricted
+to $D$-regular bipartite graphs of girth at least $g$, where the finite
+integer $g\ge5$ may be chosen separately for each $D$.
+\end{theorem}
+
+The restriction on common neighbors holds, for large $D$, whenever
+there is no $4$-cycle. The following quantitative form of the lower
+bound also specifies the order of the examples.
+
+\begin{theorem}\label{thm:finite}
+For all integers $D\ge2^{32}$, $g\ge5$ and $n\ge(8D)^{g+1}$ there
+is a $D$-regular bipartite graph $G$ on $2n$ vertices of girth at least
+$g$ with
+\[
+ \sa(G)\ge D/2+\tfrac12(\ln D-2\ln\ln D-\ln16-1).
+\]
+In particular, for each integer $b\ge0$, taking $D=2^{8b+32}$ and
+$n=(8D)^{g+1}$ gives $\sa(G)>A(D)+b$.
+\end{theorem}
+
+The proof of Alon, McDiarmid and Reed uses an orientation and random
+transversals. To see the cost of fixing the orientation, prescribe the
+tail of every arc as its leaf. Reversing all arcs gives the outward-star
+convention for directed star arboricity. Guiduli~\cite{G} proved an
+upper bound of $r+O(\ln r)$ when the maximum indegree and outdegree
+are at most $r$. For balanced orientations of $2r$-regular graphs we
+show in Proposition~\ref{prop:directed} that the worst prescription
+doubles the leading additive coefficient.
+
+\subsection*{Proof Overview}
+The centers and isolated vertices of a spanning star forest dominate the
+graph. We force every dominating set to be large in a union of random perfect matchings, then remove
+short cycles by switching edges within matchings. For the upper bound,
+give each vertex a random set of colors in which it can act as a center.
+Match each edge to a leaf position at either endpoint. If both endpoints
+bear half the cost of an edge, each color missed by a set of neighbors
+should occur twice among the remaining neighbors, up to a bounded
+deficit. At the desired palette
+size some colors occur only once or not at all. We count the requests for these colors together with their
+witnesses. This lets us satisfy them in stages while adding only one
+center color per vertex. When common neighborhoods are small, we can instead give
+a unique occurrence almost the full cost of its edge. Averaging the
+resulting imbalance over adjacent vertices leaves only absent colors to
+repair.
+
+\section{Probability estimates}
+
+We give the estimates used below, including a product inequality in
+which the grouping of factors can change from one row to the next.
+
+\paragraph{The symmetric Lov\'asz local lemma.}
+Let a finite family of events be determined by sets of independent
+variables. Join two events when their variable sets intersect.
+If the maximum degree is at most an integer $H\ge1$ and every event
+has probability at most $1/(e(H+1))$, all can be avoided with positive
+probability. Indeed, put $x=1/(H+1)$. Then
+$x(1-x)^H\ge1/(e(H+1))$. Induct on the size of a set of events
+conditioned absent to bound the conditional probability of any other
+event by $x$. The conditioning event has positive probability by
+the chain rule and the previous bounds. First condition on the absence
+of the nonneighbors in the set, which leaves the probability unchanged.
+Imposing the absence of the remaining neighbors increases the bound by
+at most $(1-x)^{-H}$, since the denominator is a product of at most
+$H$ conditional probabilities, each at least $1-x$ by induction.
+The chain rule now gives the conclusion.
+
+\paragraph{Negative association.}
+For the membership indicators of a uniform fixed-size subset,
+increasing functions on disjoint coordinate sets have nonpositive
+covariance. Condition on the number selected in the first set.
+The choices inside and outside it are independent uniform subsets
+given this count. The two conditional means are respectively
+nondecreasing and nonincreasing in the count, by taking initial segments
+of random permutations. For oppositely monotone functions $f,h$ and
+independent copies $U,U'$ the product
+$(f(U)-f(U'))(h(U)-h(U'))$ is nonpositive, and its expectation is twice
+the covariance. This proves the assertion. Changing signs gives the
+same result for two decreasing functions.
+
+Concatenating independent vectors preserves the property. Condition
+on one vector, apply the inequality to the other, and apply it again to
+the conditional means, which still use disjoint sets of coordinates.
+By induction, for nonnegative functions monotone in the same direction
+on disjoint blocks, the expectation of the product is at most the product
+of the means. In a matrix of independent fixed-size subset rows this
+applies to distinct color columns even when their row sets overlap.
+
+\begin{lemma}\label{lem:product}
+Let $Z_j$ be finitely many nonnegative functions of independent random
+rows and let $r\ge1$ be an integer. If each row is used by at most $r$
+functions, then
+\begin{equation}\label{eq:prod}
+ \E\prod_j Z_j\le\prod_j(\E Z_j^r)^{1/r}.
+\end{equation}
+For uniform fixed-size subset rows and increasing functions of the
+membership bits, it suffices that in each row the functions using it can
+be partitioned into at most $r$ classes with disjoint bit sets within
+each class.
+\end{lemma}
+\begin{proof}
+Integrate one row $x$ at a time, taking out factors constant in that
+row. In the first case take singleton classes. In either case apply
+H\"older's inequality to the classes, padding with ones, and then use
+the product bound within each nonsingleton class. With $\E_x$ denoting
+integration over row $x$, the step for the remaining factors is
+\[
+ \E_x\prod_j Z_j
+ \le\prod_{\mathcal C}\left(\E_x\prod_{j\in\mathcal C}Z_j^r\right)^{1/r}
+ \le\prod_j(\E_x Z_j^r)^{1/r}.
+\]
+For the equal-exponent H\"older step, normalize each of the $r$
+factors to have $r$-norm one, apply the arithmetic-geometric mean
+inequality to their $r$th powers and take expectations. A zero norm
+is immediate. The new factors depend on no additional bits and in the
+second case remain increasing in the other rows. Each successive
+$r$th power cancels the preceding root, giving~\eqref{eq:prod}.
+\end{proof}
+
+\paragraph{Two tails.}
+Under the first row condition, let $X$ sum $n$ variables in $[0,B]$,
+where $n,r\ge1$ are integers and $B>0$. For $t\ge0$,
+\begin{equation}\label{eq:upper}
+ \Pr(X\ge\E X+t)\le\exp\bigl(-2t^2/(rnB^2)\bigr).
+\end{equation}
+For a centered summand the log moment generating function and its
+first derivative vanish at zero. Its second derivative is a variance
+under exponential tilting, at most $B^2/4$ by comparison with the
+midpoint of the range. The log moment generating function is thus at
+most $z^2B^2/8$. Applying~\eqref{eq:prod} to exponentials gives the
+bound $rnz^2B^2/8$ for the centered sum. Use Markov's inequality with
+$z=4t/(rnB^2)$ for $t>0$. At $t=0$ the bound is trivial.
+
+If $X$ sums indicators with $\mu=\E X>0$ and~\eqref{eq:prod} applies
+to their negative exponentials, then
+\begin{equation}\label{eq:lower}
+ \Pr(X\le\mu-t)\le\exp\bigl(-t^2/(2r\mu)\bigr),
+ \qquad 0<t\le\mu .
+\end{equation}
+Indeed $\E e^{-zX}\le\exp((e^{-rz}-1)\mu/r)$ by $1+x\le e^x$.
+Apply Markov's inequality with $z=t/(r\mu)$ and use
+$e^{-a}\le1-a+a^2/2$ for $a\ge0$. Both tails hold conditionally
+when the remaining rows retain the stated laws. We also use
+$\binom nh\le(en/h)^h$ for $1\le h\le n$, by bounding the $h$th term
+in $(1+h/n)^n\le e^h$.
+
+\section{Lower bound and regular completion}\label{sec:3}
+
+\subsection{Domination and the random matching model}
+
+We use the domination argument of Algor and Alon~\cite[Section~3]{AA}.
+A set dominates a graph if every vertex outside it has a neighbor in
+the set. For a graph on $N$ vertices with minimum dominating set size $\gamma$, a star
+forest has at most $N-\gamma$ edges. Regard the forest as spanning, choose one center
+in each nontrivial star
+and include all isolated vertices. This dominates the graph and has size $N$ minus the
+number of edges of the forest. Conversely, attaching each vertex outside a minimum
+dominating set
+to one neighbor in it gives a star forest with $N-\gamma$ edges.
+For a $D$-regular graph with $N>0$ and $D\ge1$ we have $\gamma<N$,
+since one vertex can be omitted. Dividing the $ND/2$ edges by the
+capacity of one forest gives
+\begin{equation}\label{eq:4}
+ \sa(G)\ge \frac{D}{2(1-\gamma/N)} .
+\end{equation}
+
+Fix $D,g,n$ as in Theorem~\ref{thm:finite}. On two sides of size $n$ superpose $D$
+independent uniform perfect matchings, retaining their labels. Put $L_0=\ln D$,
+$p=(L_0-2\ln L_0-\ln 16)/D$, $t=\lfloor pn\rfloor$. A dominating set of size at most
+$2t$ has at most $t$ vertices on one side. Enlarge that portion to $t$ and the
+opposite portion to $2t$. For fixed such choices all $n-2t$ unchosen vertices on the
+latter side must be hit by the matching images of the former portion. These images are
+independent uniform $t$-subsets. By negative association across target vertices the
+probability is at most
+\[
+ (1-(1-t/n)^D)^{n-2t}.
+\]
+The probability of any such dominating set is at most $2\binom nt\binom n{2t}$ times
+this expression. Writing $x=t/n$, the logarithm of the two binomial coefficients
+together is at most $3nx\ln(e/x)\le3np\ln(e/p)$ by monotonicity on
+$(0,1]$. Also $(n-2t)(1-t/n)^D\ge n(1-2p)(1-p)^D$. Thus the logarithm of the union bound is at most
+\[
+ \ln2+n\left(3p\ln(e/p)-(1-2p)(1-p)^D\right).
+\]
+Here $0<t/n\le p<1/2$, as the following estimates show.
+We have $L_0\ge16$ since $1/2<\ln 2<1$. For $L_0\ge16$, $L_0-2\ln L_0-\ln16>1$ by
+monotonicity and $\ln16<4$, so $1/D\le p\le L_0/D$. Also $2p\le1/10$ and
+\[
+ \frac{Dp^2}{1-p}\le \frac{L_0^2}{e^{L_0}-L_0}\le 1/10.
+\]
+Indeed $e^{L_0}\ge L_0^4/24$ gives $2p\le48/16^3$
+and $(e^{L_0}-L_0)/L_0^2\ge16^2/24-1/16>10$. From $\ln(1-p)\ge-p/(1-p)$ and
+$e^{-1/10}\ge9/10$ we get $(1-p)^D\ge(9/10)\cdot16 L_0^2/D$. On the other hand
+$3p\ln(e/p)\le 3L_0(1+L_0)/D\le4L_0^2/D$. Thus the logarithm of the union bound is at
+most $\ln2-8nL_0^2/D$, giving probability less than $1/3$.
+
+\subsection{Removing short cycles}
+
+Count parallel pairs as cycles of length two. Let $Z$ be the sum of lengths of the
+cycles of length below $g$. For length $j$, at most $(2n)^jD^j$ choices of ordered
+vertices and edge labels need be considered. Compatible choices of distinct labeled
+edges have probability at most $(n-j)^{-j}$, by exposing matching pairs successively.
+Since $n\ge 2g$,
+\[
+ \E Z\le\sum_{j=2}^{g-1}j(4D)^j\le\sum_{j=2}^{g-1}(8D)^j\le(8D)^g.
+\]
+Since $\Pr(Z>3(8D)^g)\le1/3$, the union bound gives a realization with $Z\le
+K=3(8D)^g$ and domination number greater than $2t$.
+
+To destroy a short cycle choose one edge $ab$ on it, and another edge $xy$ of the same
+matching, with $a,x$ on the same side. Require that $xy$ be on no short cycle and that
+both its endpoints have distance greater than $g$ from $\{a,b\}$. Each vertex in
+either forbidden ball excludes at most one matching
+edge. Since $Z\le K$ throughout, the total number excluded is at most
+\[
+ K+2\sum_{i=0}^g D^i\le K+4D^g\le7(8D)^g<(8D)^{g+1}\le n .
+\] Replace $ab,xy$ by $ay,xb$. A new short cycle using exactly one new edge would
+contradict the distance condition. One using both would require either a path between
+the two distant pairs or an alternate path from $x$ to $y$ of length less than $g-1$.
+The latter contradicts the choice of $xy$. Hence $Z$ decreases and at most $K$
+switches suffice. The resulting graph is simple since parallel pairs have disappeared.
+At most $4K$ vertices were touched. Every untouched vertex retains
+its neighborhood, so adding the touched vertices to any final dominating
+set dominates the original multigraph. For the final domination number
+we obtain
+\[
+ \frac{\gamma}{2n}\ge\frac{2t-4K}{2n}
+ \ge p-\frac{1+2K}{n}\ge p-\frac1D,
+\]
+where $1+2K\le7(8D)^g$ and $n\ge(8D)^{g+1}$. Now~\eqref{eq:4} and $1/(1-z)\ge1+z$ for
+$0\le z<1$ give the finite bound, hence also the asymptotic lower bound since $0\le
+A(D)-D/2\le1/2$.
+
+For $D=2^{8b+32}$ we have $L_0\ge 4b+16$. The function $x-2\ln x-\ln16-1$ is positive
+at 16 and has derivative at least $7/8$ thereafter, so its value at $L_0$ exceeds
+$2b$. This proves the claimed strict gap for every $b$.
+
+\subsection{Regular completion}
+
+For both upper bounds we may assume regular degree $d=2\lceil D/2\rceil$. Indeed let
+$h=\sum_v(d-\deg v)$. Take a simple bipartite host of girth at least five decomposed
+into at least $h$ perfect matchings, supplied by the preceding construction with
+sufficiently large degree. The matching labels survive all switches.
+Index copies of the given graph by host vertices. Assign a different matching to each
+unit of deficit of each vertex $v$, joining corresponding copies of $v$ along that
+matching. Each host edge supports at most one added edge. Any cycle involving added
+edges projects after contraction of copies to a nonempty closed trail of distinct host
+edges, hence has length at least five. All 4-cycles are internal to copies. Two
+vertices with two or more common neighbors therefore have all those common neighbors
+in the same copy as themselves. The new maximum common-neighbor count is at most the
+old one or one, whichever is larger. Thus for sufficiently large $D$ the
+common-neighbor hypothesis transfers
+from $D$ to $d$, since $x/(\ln x)^7$ is increasing for $x>e^7$ and
+tends to infinity. A partition into star forests restricts to any subgraph.
+
+\section{Palettes and the matching criterion}\label{sec:4}
+
+By regular completion we can work with a $d$-regular graph.
+Write $N(v)$ for the neighborhood of $v$ and $[k]=\{1,\ldots,k\}$.
+Henceforth $d$ is sufficiently large and even, and $L=\ln d$. Use mode $j=1$ for
+arbitrary graphs and mode $j=0$ when
+\begin{equation}\label{eq:5}
+ |N(x)\cap N(y)|\le R=d/L^7\qquad(x\ne y).
+\end{equation}
+Set
+\[
+ s=\left\lceil (L+j\ln L)/2\right\rceil+40,\quad
+ T=200,\quad k=d/2+T+s+1,\quad p_0=s/k.
+\]
+The initial center colors at $u$ form a uniform random $s$-subset $C_0(u)$ of $[k]$,
+independently over vertices. We shall add one color at every vertex to form $C(u)$.
+Each $v$ then has $m_*=d/2+T$ leaf slots $(v,c)$ with $c\notin C(v)$. An edge $vu$ can
+take such a slot if $c\in C(u)$.
+
+\begin{lemma}[Leaf positions]\label{lem:hall}
+Assign real numbers $w(v,u)$ to ordered incidences with $w(v,u)+w(u,v)=1$. Then
+$\sa(G)\le k$ provided that for every vertex $v$ and every
+$S\subseteq N(v)$,
+\begin{equation}\label{eq:6}
+ \sum_{u\in S} w(v,u)\le
+ \left|\left(\bigcup_{u\in S} C(u)\right)\setminus C(v)\right|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Form a bipartite graph with the edges of $G$ on one side and the
+leaf slots on the other. Join each edge to all slots it can take.
+For any collection of edges, sum~\eqref{eq:6} over vertices with $S$ their neighbors
+in that collection. The left side counts the edges and the right side counts all
+adjacent slots. Hall's marriage argument gives a matching saturating the edges. To
+recall the proof, from an unmatched edge-node of a maximum matching in the edge-slot
+graph, follow unmatched links to slots and matched links back. A reachable free slot
+would give an augmenting path. Otherwise all reached slots are matched back and the
+reached edge-nodes outnumber their entire neighborhood, a contradiction. Each color
+class is a star forest because its edges join centers to leaves and every leaf is used
+at most once. Only the sum of the two weights on each edge entered the counting
+argument, so no sign restriction on $w$ is needed.
+\end{proof}
+
+Call the palette at a neighbor a \emph{row}, and say that it hits a set
+of colors if it contains at least one of them. If $S$ misses $b$ colors
+outside $C(v)$, the right side of~\eqref{eq:6} is $d/2+T-b$.
+With weights $1/2$ the condition becomes $|N(v)\setminus S|\ge2b-2T$.
+Thus we seek two distinct rows per missed color, up to bounded slack. A fixed color
+has expected count $dp_0\approx 2s$. Making the probability of count zero or one
+$O(1/d)$ costs the extra $\tfrac12\ln L$ in mode 1. In mode 0 the weight of a unique
+row can be raised close to one. This leaves only the count-zero probability to bring
+down to $O(1/d)$. Section~\ref{sec:7} controls the effect of those weight changes on
+adjacent vertices.
+
+We now construct palettes satisfying~\eqref{eq:6}.
+All bounds of the form $o(d^{-10})$ below are uniform in the order of the graph. An
+event at a vertex using independent variables at distance at most three overlaps
+events at only $O(d^6)$ vertices. Thus the local lemma can impose all stated local
+requirements of failure probability $o(d^{-10})$ simultaneously, grouping requirements
+by vertex.
+
+\section{The reserve and initial local estimates}\label{sec:5}
+
+\subsection{Setting aside vertices for repair}
+We keep most vertices available to witness frequent colors, and
+divide the others into disjoint sets for successive repairs.
+Put $m=\lceil\log_2 L\rceil$. Fix disjoint reserve sets $P_i$, $0\le i\le m$, and let
+$W$ be the rest, so that for all $v$,
+\begin{equation}\label{eq:7}
+ \tfrac12\rho_i d\le |N(v)\cap P_i|\le 2\rho_i d,
+ \qquad \rho_i=2^{-i}/32,\qquad |N(v)\cap W|\ge7d/8 .
+\end{equation}
+To do so give each vertex label $i$ with probability $\rho_i$ and label $W$ with the
+remaining probability, independently. Bounds~\eqref{eq:upper},~\eqref{eq:lower} and
+$\rho_m\ge1/(64L)$ give failure $o(d^{-10})$ per vertex. Even the upper-tail exponent
+is $\Omega(d/L^2)$, and
+$2\sum_{i=0}^m\rho_i\le(2/32)\sum_{i\ge0}2^{-i}=1/8$ gives the last inequality. Use
+the local lemma to fix this partition before sampling the initial palettes.
+
+At a vertex $v$ call a color \emph{light} if it occurs in fewer than 120 rows $C_0(u)$
+with $u\in N(v)\cap W$, and \emph{heavy} otherwise. Write $I_v$ for all neighbors
+whose initial row contains a light color at $v$. A color is \emph{deficient} at $v$ if
+its count in the full $N(v)$ is at most $j$. Write $F_v$ for this set. In mode 0, a
+color of count one will be handled by weights. In mode 1 it is deficient.
+
+We establish the following requirements at every vertex. Each failure probability is
+estimated before we impose the other
+requirements. For later use, the probability that $h$ specified
+distinct colors occur in one row is at most $p_0^h$, by multiplying
+the successive ratios $(s-i)/(k-i)$ for $0\le i<h$ if $h\le s$,
+and is zero otherwise.
+
+\subsection{Light and heavy incidences}
+Every color occurs at most $L^2$ times in $N(v)$ and there are at most $d^{1/4}$ light
+colors. In particular $|I_v|\le d^{1/4}L^2$. If $r_u$ counts the light colors at $v$
+in row $u\in N(v)$, then
+\begin{equation}\label{eq:8}
+ \sum_{u\in N(v)}(r_u-1)_+\le40 .
+\end{equation}
+Each heavy color has at most 40 occurrences in $I_v$.
+
+Since $dp_0=2s-O(L^2/d)$, we have $L+j\ln L+80-o(1)\le dp_0\le L+j\ln L+82$. The upper
+tail for a single color is bounded at $a=\lceil L^2\rceil$ by $(edp_0/a)^a$. The
+probability of being light even after deleting up to 40 specified rows from the test
+on $W$ is at most $d^{-0.84}$, since the first 120 binomial probabilities with at
+least
+$7d/8-40$ trials sum to at most
+$120(1+dp_0)^{119}\exp(-p_0(7d/8-159))=d^{-7/8+o(1)}$. For multiple distinct colors
+these light tests have joint probability at most the product by negative association.
+Hence for $a=\lceil d^{1/4}\rceil$ the probability of at least $a$ light colors is at
+most $(ekd^{-0.84}/a)^a$.
+
+For~\eqref{eq:8}, if there are at least 40 excess incidences, select $b\le40$ rows and
+$b+40$ distinct row-color incidences, at least two per selected row, using $h\le80$
+distinct light colors. This is possible by stopping at the fortieth excess and
+including one initial incidence per used row. For fixed choices the probability is at
+most $p_0^{b+40} d^{-0.84h}$, by testing lightness off the selected rows and using the
+fixed-size sampling bound within rows. Summing gives at most a constant times
+\[
+ \sum_{b,h}d^b k^h p_0^{b+40} d^{-0.84h}
+ \le d^{-40+0.16\cdot80+o(1)} .
+\]
+If a heavy color meets 40 such rows, specify it and one light partner in each of 40
+rows, with $h\le40$ distinct partners. The corresponding bound is a constant times
+$\sum_h k^{1+h}d^{40}p_0^{80}d^{-0.84h}\le d^{1-40+0.16\cdot40+o(1)}$. All these
+errors are $o(d^{-10})$.
+
+\subsection{How many rows meet a given set of colors?}
+
+\paragraph{Small sets.} For $1\le b\le L^8$, there is no set of at most $2b$ rows of $N(v)$ in which
+each of $b$ distinct colors occurs at least 20 times. Indeed the union bound is at most
+\begin{equation}\label{eq:9}
+ \sum_{1\le b\le L^8} k^b d^{2b}(2b)^{20b}p_0^{20b}
+ \le \sum_{1\le b\le L^8} d^{(-17+o(1))b}=o(d^{-10}).
+\end{equation}
+The exponent per color is $1+2-20+o(1)$, uniformly since
+$b\le L^8$ and $p_0=O(L/d)$. The 20 occurrences of each color must use distinct rows.
+This estimate allows the retained occurrences to be chosen after all random choices.
+
+\paragraph{Intermediate sets.} Every $B\subseteq[k]$ with $L^8<b=|B|\le d/4$ meets at
+least $3b$ rows of $N(v)$. A row hits $B$ with probability at most $p_0b$ and avoids
+it with probability at most $e^{-p_0 b}$. For a given $b$ the failure probability is
+at most
+\begin{equation}\label{eq:10}
+ (ek/b)^b (3b+1)(edp_0/3)^{3b}
+ \exp(-p_0 b(d-3b)).
+\end{equation}
+Indeed sum the binomial bound over $0\le i\le3b$ hits, using $(edp_0
+b/i)^i\le(edp_0/3)^{3b}$ for $1\le i\le3b$ since $dp_0>3$ and the left side increases
+on this interval. At $i=0$ the corresponding factor is one. For $b\le d/L^2$ the log
+of~\eqref{eq:10} divided by $b$ is at most $-\ln b+3\ln L+O(1)$, and above $d/L^2$ it
+is at most $5\ln L-L/4+O(1)$. In the first range $\ln b>8\ln L$, so the bound per
+color is at most
+$-5\ln L+O(1)$. Both ranges thus give $o(d^{-10})$ after summation.
+
+\paragraph{Large sets.} For $d/4<b\le m_*$ and $B\subseteq[k]\setminus C_0(v)$ of size
+$b$, at most $\lfloor a/2\rfloor$ rows of $N(v)$ miss $B$, where $a=m_*-b$. Condition
+on $C_0(v)$. There are $\binom{k-s}{a+1}$ choices of $B$. For $z=\lfloor a/2\rfloor+1$
+the bound for failure at this $a$ is
+\begin{equation}\label{eq:11}
+ \binom{k-s}{a+1}\binom dz\left(\frac{s+1+a}{k}\right)^{sz}.
+\end{equation}
+Indeed a row missing $B$ must take all $s$ colors from a set of size
+$k-b=s+1+a$. Put $y=d/(a+1)\ge 3.9$ for sufficiently large $d$. Then
+$\ln(k/(s+a+1))\ge\tfrac1{10}\ln(ey)$. If $a+1\ge4s$ use $k/(s+a+1)\ge 0.4y$ and note
+that $(39/25)^{10}>3(39/10)$ at the endpoint.
+The difference $\ln(0.4y)-\tfrac1{10}\ln(ey)$ increases with $y$. If $a+1<4s$, then
+$\ln(k/(s+a+1))$ is at least $L-O(\ln L)$. Since $(a+1)/2\le z\le a+1$, the binomials
+cost at most
+$(ey)^{a+1}(2ey)^{a+1}\le(ey)^{3(a+1)}$. Thus~\eqref{eq:11} is bounded by
+$\exp((3-s/20)(a+1)\ln(ey))$. The quantity $(a+1)\ln(ey)$ is at least $1+L$ by
+monotonicity. This gives $o(d^{-10})$ even after summation. The conditioning on the
+row at $v$ is important when $a$ is small.
+
+\section{Counting requests before the repair}\label{sec:6}
+
+A vertex may be asked to supply the same missing color by many
+neighbors. We count possible choices of one requesting neighbor for
+each distinct color now, while the palette rows are still independent.
+
+For both modes put $\epsilon=2^{-20}$ and $n_i=\lceil\epsilon 4^{-i}d\rceil$ for $0\le
+i\le m$. At a vertex $u$ let $Q_u(a)$ count choices of $a$ distinct colors and, for
+each chosen color $c$, one witness $v\in N(u)$ with $c\in F_v$. We require
+\begin{equation}\label{eq:12}
+ Q_u(n_0)=0,\qquad
+ Q_u(n_i)\le (d/n_i)^{n_i}\quad(1\le i\le m).
+\end{equation}
+For $X\sim\Bin(d,p_0)$,
+\[
+ \Pr(X\le j)=(1-p_0)^d\left(1+j\frac{dp_0}{1-p_0}\right)
+ \le 2^{-40}/d
+\]
+for sufficiently large $d$. Indeed, $(1-p_0)^d\le
+d^{-1}L^{-j}e^{-80+o(1)}$, and when $j=1$ the parenthesis is
+$(1+o(1))L$. For a specified choice of witnesses, the event for color $c$ is
+decreasing in the bits $(\mathbf 1_{c\in C_0(x)})_{x\in N(v)}$ for its witness $v$.
+Two such bit sets are disjoint for different colors, even for identical witnesses.
+Negative association gives
+\[
+ \E Q_u(a)\le \binom ka d^a(2^{-40}/d)^a
+ \le (e2^{-40}d/a)^a.
+\]
+At $a=n_0$ the base is at most $e2^{-20}$, while for $a=n_i$
+with $i\ge1$ the ratio of the expectation to the threshold is at most
+$(e2^{-40})^a$. Markov's inequality and a union bound give~\eqref{eq:12}
+except with probability $o(d^{-10})$, since $n_m\ge\epsilon d/(4L^2)$. Counting the
+witness choices here avoids a factor $d$ per color in the later repair, without any
+assumption on common neighborhoods.
+
+\section{Controlling singleton occurrences}\label{sec:7}
+
+A single occurrence deserves extra weight at the vertex that needs
+it. The same edge then carries less weight at the opposite endpoint.
+For example, in $K_{d,d}$ one occurrence of a color on one side
+is the unique occurrence seen by every vertex on the other side.
+We use~\eqref{eq:5} to control the accumulation of these losses.
+
+In mode 1 put $f(v,u)=0$ for all adjacent pairs. In mode 0 let $f(v,u)$ be the
+indicator that some initial color occurs in $N(v)$ only at $u$. Define
+\[
+ X_v=\sum_{u\sim v}f(v,u),\qquad
+ Y_v=\sum_{u\sim v}f(u,v),\qquad b_v=X_v-Y_v,\qquad
+ J_v=\{u\in N(v): f(u,v)=1\}.
+\]
+Here $X_v$ counts neighbors supplying a unique occurrence to $v$, while $Y_v$ counts
+neighbors to which $v$ supplies one. The difference $b_v$ measures the imbalance at
+$v$ before redistribution.
+We require at all $v$
+\begin{equation}\label{eq:13}
+ X_v,Y_v\le L^2,\quad |J_v\cap I_v|\le40,\quad
+ |\{u\in J_v:c\in C_0(u)\}|\le40\ \ (c\in[k]),\quad
+ \sum_{u\sim v}b_u\le4d.
+\end{equation}
+In mode 1 this is automatic. For the rest of this section assume~\eqref{eq:5} and mode 0. Write
+\[
+ q=\Pr(f(v,u)=1)\le s(1-p_0)^{d-1}=O(L/d).
+\]
+It is the same for each ordered edge since the rows on any neighborhood are
+independent. The probability remains $q$ on fixing the particular $s$-subset at $u$.
+
+\subsection{Incidence bounds}
+The number $X_v$ is at most the number of colors occurring at most once. As in
+Section~\ref{sec:6}, the probability of at least $a=\lceil L^2\rceil$ such colors is
+at most $(ek\Pr(\Bin(d,p_0)\le1)/a)^a=(O(L/a))^a$.
+
+Condition on the initial rows at $v$ and all of $N(v)$. For any $h\le\lceil L^2\rceil$
+specified distinct neighbors $u_1,\dots,u_h$, the conditional probability that all
+belong to $J_v$ is at most
+\begin{equation}\label{eq:14}
+ \left[s(1-p_0)^{d-1-hR}\right]^h\le (O(L/d))^h.
+\end{equation}
+Indeed choose one witnessing color from $C_0(v)$ for each neighbor. From $N(u_i)$
+delete $v$, $N(v)$ and all previous $N(u_\ell)$, $\ell<i$. At least $d-1-hR$
+unconditioned rows remain per test, disjoint between tests, and the chosen color must
+be absent there. Here $p_0 hR=o(1)$. Apply~\eqref{eq:14} first with $h=\lceil
+L^2\rceil$ to all neighbors, then with $h=40$ to $I_v$ and to each color's occurrence
+set in $N(v)$. These latter sets are already determined and have sizes at most
+$d^{1/4}L^2$ and $L^2$ respectively outside the Section~\ref{sec:5} exceptions. For
+some constant $C$ the three union bounds, with
+$a=\ceil{L^2}$, sum to at most
+\[
+ (eCL/a)^a+(d^{1/4}L^2\,CL/d)^{40}
+       +k(L^2\,CL/d)^{40}=o(d^{-10}).
+\]
+
+\subsection{An upper bound for outgoing requests}
+Condition only on $C_0(v)$. The conditional expectation of each $X_u$ for $u\sim v$ is
+$dq$ by permutation symmetry of color names. Each other row occurs in at most $R$ of
+the $N(u)$ by~\eqref{eq:5}. Apply~\eqref{eq:upper} with $r=\lceil R\rceil$, $B=L^2$,
+to $\min(X_u,L^2)$ for $u\in N(v)$, and $t=d$. The probability of a sum above $d^2q+d$
+is at most $\exp(-\Omega(L^3))$. We impose the bound for the truncated sum. The
+individual bounds in~\eqref{eq:13}, imposed at every vertex, remove the truncation.
+
+\subsection{A lower bound for incoming requests}
+Condition now on the rows at $S=N(v)$. We can assume each color occurs at most $L^2$
+times there, with failure already bounded. In $\sum_{u\in S}Y_u$ keep only the terms
+$f(w,u)$ with $u\in S$, $w\in N(u)\setminus\{v\}$. For such a pair put
+\[
+ A_{wu}= C_0(u)\setminus \bigcup_{x\in (S\cap N(w))\setminus\{u\}} C_0(x).
+\]
+The event $f(w,u)=1$ is exactly that some color of $A_{wu}$ is absent on
+$N(w)\setminus S$. Its conditional probability is at least
+\[
+ q-(s-|A_{wu}|)(1-p_0)^{d-1}.
+\]
+Indeed with $d-1$ fresh rows and the full $s$ candidates the probability is $q$.
+Removing candidates costs at most the indicated union bound and using fewer fresh rows
+can only increase the probability. Also
+\[
+ \sum_{u,w}(s-|A_{wu}|)\le d s L^2 R,
+\]
+since each color at $u$ has at most $L^2$ other rows $x$ in $S$ and at most $R$
+choices of common neighbor $w$ for each pair $u,x$. As $(1-p_0)^{d-1}=O(1/d)$ and
+$s=O(L)$, the total loss is
+$O(d/L^4)$. The conditional mean $\mu$ of the retained sum is thus at least
+$d(d-1)q-o(d)$. It is $O(dL)$ by the upper bound $s(1-p_0)^{d-R}=O(L/d)$ per pair,
+since $w\ne v$.
+
+To apply~\eqref{eq:lower}, the negative exponential of each indicator is increasing in
+the remaining membership bits. For a remaining row at $x\notin S$ and a fixed color
+$c$, at most $L^2 R$ terms use that bit. There are at most $L^2$ choices for $u\in S$
+containing $c$, and $w$ must be common to $x,u$, which are distinct. Each term uses at
+most $s$ bits of this row. Hence the intersection graph of bit sets in this row has
+maximum degree at most $sL^2R$, and can be colored greedily with $r=1+\lceil
+sL^2R\rceil$ classes. These classes may be different for different rows, as allowed
+in~\eqref{eq:prod}. Formula~\eqref{eq:lower} with $t=d$ gives failure
+$\exp(-\Omega(L^3))$ since $r=O(d/L^4)$. If $\mu<d$ the bound by $\mu-d$ is automatic.
+We conclude that the sum of $Y_u$ is at least $d(d-1)q-2d$ except with probability
+$o(d^{-10})$. Together with the upper estimate this yields the last bound
+in~\eqref{eq:13}, since $q\le1$.
+
+\paragraph{Fixing the initial palettes.}
+All tests in Sections~\ref{sec:5}--\ref{sec:7} for the initial palettes use rows at
+distance at most three from their vertex. Applying the local lemma as in
+Section~\ref{sec:4} gives one choice satisfying them simultaneously. In particular no
+independence between neighbors is assumed after this choice.
+
+\section{Repair with one extra center per vertex}\label{sec:8}
+
+Fix the initial rows. For each $v$ and stage $i$, the eligible neighbors are
+\[
+ U_i(v)=(N(v)\cap P_i)\setminus(I_v\cup J_v).
+\]
+At most $d^{1/4}L^2+L^2=o(d/L)$ rows are excluded, so
+$|U_i(v)|\ge\rho_i d/4$ by~\eqref{eq:7},~\eqref{eq:13} and the bound on $|I_v|$. The
+goal is to supply each deficient color at $v$ with two distinct eligible neighbors
+bearing that new color. Colors supplied at the same $v$ will automatically use
+disjoint rows since each row makes only one choice.
+
+\paragraph{The stage invariant.}
+Initially all pairs $(v,c)$ with $c\in F_v$ are pending. In each stage remove a pair
+if at least two eligible neighbors choose its color \emph{in that stage}. Thus an
+isolated success in an earlier stage can be ignored. At the start of stage $i$ let
+$D_i(u)$ be the union of the pending colors of all neighbors of $u$. We maintain
+$|D_i(u)|<n_i$ everywhere, initially by~\eqref{eq:12}. At each $u\in P_i$
+independently choose a color uniformly from $D_i(u)$ if nonempty, and otherwise make
+no choice.
+
+For a fixed collection of $a$ pending pairs with distinct colors, let $Z$ be the sum
+of their eligible hits this stage. Since the colors are distinct, even a row eligible
+for several
+of the pairs contributes at most one. These row contributions are
+independent. For a pending pair $(v,c)$ each $u\in U_i(v)$ has
+$c\in D_i(u)$, so it chooses $c$ with probability at least $1/n_i$.
+Consequently
+\[
+ \E Z\ge a\frac{\rho_i d}{4 n_i}\ge 4096\cdot 2^i a ,
+\]
+using $n_i\le 2\epsilon 4^{-i}d$. If every pair remains pending, each received at most one hit.
+For each Bernoulli contribution of mean $p$ the exponential moment
+at $-1$ is $1-(1-e^{-1})p$. Hence the probability of joint survival
+is bounded by
+\begin{equation}\label{eq:15}
+ \Pr(Z\le a)\le e^a\E e^{-Z}
+ \le \exp(a-(1-e^{-1})\E Z)\le \exp(-2000\cdot2^i a).
+\end{equation}
+
+\paragraph{Shrinking all lists simultaneously.}
+If $i<m$ and $|D_{i+1}(u)|\ge n_{i+1}$, choose $a=n_{i+1}$ distinct surviving colors and one requesting
+vertex in $N(u)$ per color. Every such collection was counted by
+$Q_u(a)$ before any repairs. By~\eqref{eq:12} and~\eqref{eq:15} this costs at most
+\[
+ \exp\big(a(\ln(d/a)-2000\cdot 2^i)\big)=o(d^{-10}),
+\]
+since $\ln(d/a)\le(22+2i)\ln2\le22\cdot2^i$ and $a\ge\epsilon d/(4L^2)$. The test uses
+only this stage's choices within distance two. The local lemma gives simultaneous
+success. Fix those choices before the next stage. In stage $m$ use~\eqref{eq:15} with
+$a=1$ and a union bound over at most $k$ pairs at a vertex. Since $2^m\ge L$, the
+local lemma gives no pending pair anywhere.
+
+\paragraph{Completing each palette.}
+Add the chosen color to its row. Where none was chosen or the color already belonged
+to the row, pad to size $s+1$ with any new color. This cannot spoil an eligible hit,
+because a deficient color is light and an eligible row contains no light color at that
+vertex. Each $v$ now has two distinct new witnesses per deficient color, all in the
+reserve and outside $I_v\cup J_v$.
+
+\section{Verifying the matching inequality}\label{sec:9}
+
+The first part of the weight below transfers half a unit toward
+a singleton request. This changes the total at $v$ by $b_v/2$.
+Subtracting $b_v/(2d)$ on each incidence cancels this change.
+To maintain the sum on each edge, we also add $b_u/(2d)$ from the
+opposite endpoint. Use the signed weights
+\begin{equation}\label{eq:16}
+ w(v,u)=\underbrace{\tfrac12+\tfrac12(f(v,u)-f(u,v))}_{w_0(v,u)}
+                +\frac{b_u-b_v}{2d}.
+\end{equation}
+In mode 1 they are simply $1/2$. In both modes $0\le w_0\le1$, the perturbation has
+magnitude at most $L^2/d$, and opposite weights sum to one. By~\eqref{eq:13}
+\begin{equation}\label{eq:17}
+ \sum_{u\sim v}w(v,u)=\frac d2+\frac1{2d}\sum_{u\sim v} b_u\le\frac d2+2.
+\end{equation}
+A negative weight can only occur in $J_v$. Its total negative magnitude over the
+neighborhood is at most $L^4/d=o(1)$.
+
+Fix $v$ and $S\subseteq N(v)$. Write $B$ for the colors outside $C(v)$ missed by every
+final row in $S$, and $b=|B|$. The right side of~\eqref{eq:6} equals $m_*-b$. All rows
+hitting $B$ lie outside $S$.
+
+\paragraph{Large missed sets.} If $b>d/4$, the large-set property applies since $B$
+avoids $C_0(v)$. Every row of $S$ misses $B$ initially. Therefore
+$|S|\le\lfloor(m_*-b)/2\rfloor$, and~\eqref{eq:6} follows from $w\le2$.
+\paragraph{Intermediate missed sets.} If $L^8<b\le d/4$, at least $3b$ rows outside
+$S$ hit $B$ initially. Their total $w_0$ is at least $3b/2-L^2/2$ because $|J_v|\le
+L^2$. The sum of $w$ on the full complement of $S$ is at least $3b/2-3L^2/2\ge b$.
+Apply~\eqref{eq:17}.
+\paragraph{Small missed sets.} Suppose $0\le b\le L^8$. We exhibit at most $2b$ rows
+outside $S$ of total $w_0$ at least $b-80$.
+
+For each deficient color in $B$ take its two repair witnesses. They are outside $J_v$
+and contribute at least one together. For each other light color in $B$ with at least
+two occurrences take two initial witnesses. A remaining light color has exactly one
+initial witness and occurs only in mode 0 in this step. Take that witness, where
+$f(v,u)=1$. All initial light witnesses lie in $I_v$. In counting these contributions,
+assign credit $1/2$ per witness from a pair and credit one for a singleton. Repeated
+initial witnesses cost at most 40 units of credit by~\eqref{eq:8}, retaining just one
+credit per row. Discarding rows of $J_v\cap I_v$ costs at most 40 more
+by~\eqref{eq:13}. Every retained credit is at most the corresponding $w_0$. Repair
+witnesses are separate from these rows.
+
+For any heavy color at least $120-40-40=40$ occurrences remain in $N(v)\cap W$ outside
+$I_v\cup J_v$. If there are $h>0$ heavy colors in $B$, the union of these occurrences
+has at least $2h$ rows by~\eqref{eq:9}. Choose $2h$ of them. Each has $w_0\ge1/2$, and
+they are disjoint from both the repair witnesses and the initial light witnesses. This
+proves the claimed credit bound, also when $b=0$.
+
+Thus the full complement of $S$ has weight at least $b-80-2bL^2/d-L^4/d\ge b-81$ for
+large $d$. This step includes possible negative weights on unselected rows. Subtract
+from~\eqref{eq:17} to obtain~\eqref{eq:6} since $d/2+2-(b-81)\le m_*-b$ for $T=200$.
+
+Lemma~\ref{lem:hall} now gives
+\[
+ \sa(G)\le k=d/2+\tfrac12\ln d+\tfrac j2\ln\ln d+O(1).
+\]
+Substitution of $d=2\ceil{D/2}$ gives both upper bounds. Combined with
+Section~\ref{sec:3} this proves Theorem~\ref{thm:main}.
+
+\section{Cost of prescribing the leaf endpoints}\label{sec:10}
+
+For an orientation $\vec G$ let $a(\vec G)$ be the minimum number of classes
+partitioning the arcs into stars directed from leaves to center, allowing a disjoint
+union of such stars in one class. Write $P(2r)$ for the maximum of $a(\vec G)$ over
+orientations of simple $2r$-regular graphs with every indegree and outdegree equal to
+$r$.
+
+\begin{proposition}\label{prop:directed}
+As $r\to\infty$,
+\[
+ r+\ln r-2\ln\ln r-O(1)\le P(2r)\le r+\ln r+O(1).
+\]
+The lower bound holds for bipartite graphs of arbitrarily prescribed girth.
+\end{proposition}
+Thus a guarantee valid for every prescribed balanced orientation has twice the leading
+additive coefficient of the unoriented problem. This statement concerns an adversarial
+prescription. An algorithm allowed to choose its orientation may exploit that freedom.
+
+\subsection{Lower bound for prescribed orientations}
+In Section~\ref{sec:3} use $D=2r$ matchings, orienting the first $r$ from left to
+right and the rest from right to left. Each matching
+will keep its direction throughout the switches. Call a vertex set out-dominating here
+if each vertex outside it has an outgoing arc to the set. For the small-set test use
+$p=(\ln r-2\ln\ln r-\ln16)/r$ and $t=\lfloor pn\rfloor$. From the side with at most
+$t$ chosen vertices take their preimages under the $r$ matchings directed into that
+side, after padding to $t$. These preimages are independent uniform $t$-subsets and
+must cover the unchosen vertices opposite. Thus the same probability bound with $r$ in
+place of $D$ applies. The cycle estimate and the switches use all $2r$ matchings. For
+$n\ge(16r)^{g+1}$ the loss in out-domination density is at most $1/r$ by the same
+touched-vertex argument. In each directed star forest the vertices that are not leaves
+form an out-dominating set. There are $2nr$ arcs. Division as in~\eqref{eq:4} gives at
+least $r(1+p-1/r)$ classes.
+
+\subsection{Upper bound for prescribed orientations}
+Each tail now needs a different color for each outgoing arc.
+Use only the $r$ out-neighbors as rows at each $v$, with
+\[
+ L=\ln r,\qquad s=\lceil L\rceil+80,\qquad
+ k=r+T+s+1,\qquad m_*=r+T,\qquad p_0=s/k .
+\]
+There is no singleton weighting. Set $J_v=\varnothing$ and use only count zero for
+deficiency. The analogue of~\eqref{eq:6} requires that each subset $S$ of
+out-neighbors see at least $|S|$ colors outside $C(v)$. This gives a matching
+independently at each tail, and no vertex can act as both head and tail in one color.
+
+Use Sections~\ref{sec:5}, \ref{sec:6} and~\ref{sec:8} with neighborhood size $r$ in
+place of $d$. A row at $u$ serves vertices of its \emph{in}-neighborhood, so both
+$Q_u$ and $D_i(u)$ use these $r$ vertices as potential witnesses. Local dependence is
+measured in the underlying degree-$2r$ graph. Here $k\le2r$ and $L+80-o(1)\le rp_0\le
+L+81$. The light-color estimates and the collision bounds are unchanged in exponent,
+since each factor $k$ costs at most $2r$. The same is true in~\eqref{eq:9}.
+In~\eqref{eq:10} this adds at most $\ln 2$ to the log bound per color. In
+Section~\ref{sec:6} the expectation bound becomes $(2e2^{-40}r/a)^a$, still sufficient
+for~\eqref{eq:12}, and~\eqref{eq:15} is unchanged.
+
+In~\eqref{eq:11} we now have $y=r/(a+1)\ge1.3$ for large $r$, because $b>r/4$. For
+$a+1\ge10s$ use $k/(s+a+1)\ge10y/11$ and $\ln(10y/11)\ge\tfrac1{10}\ln(ey)$ for
+$y\ge1.3$. This follows at $1.3$ from $(13/11)^{10}>3\cdot1.3$ and then by
+monotonicity. For $a+1<10s$ the left side of the desired estimate
+$\ln(k/(s+a+1))\ge\tfrac1{10}\ln(ey)$ is at least $L-O(\ln L)$. The two binomial
+coefficients in~\eqref{eq:11} cost at most $\exp(4(a+1)\ln(ey))$ since $k\le2r$ and
+$z\ge(a+1)/2$. Thus the estimate summed over $a$ is again $o(r^{-10})$.
+
+Finally fix $S$ and its missed set $B$ of size $b$ as in Section~\ref{sec:9}. In the
+large range $|S|\le\lfloor(m_*-b)/2\rfloor$. In the intermediate range at least $3b$
+rows lie outside $S$. For $b\le L^8$ choose one witness per light color in $B$, using
+a repair witness for a zero and any initial occurrence otherwise. At most 40 are lost
+to repetitions by~\eqref{eq:8}. The heavy union supplies at least two rows per heavy
+color in aggregate by~\eqref{eq:9}, disjoint from these light witnesses as in
+Section~\ref{sec:9}. Thus at least $b-40$ rows lie outside $S$. In the last two ranges
+these estimates give $|S|\le r-3b$
+and $|S|\le r-b+40$, respectively. In all cases $|S|\le m_*-b$, as required. This
+proves the proposition.
+
+\section{Precision of the bounds}
+
+The general interval for $M(D)$ has width
+$\tfrac32\ln\ln D+O(1)$. Under the common-neighbor bound of Theorem~\ref{thm:main} the
+corresponding width
+is $\ln\ln D+O(1)$. The lower estimate pays for all candidate
+dominating sets of density $p$ near $(\ln D)/D$. Their logarithmic
+count per vertex has order $(\ln D)^2/D$, which explains the term
+$-2\ln\ln D$ in $Dp$. In the general upper estimate the cost of
+repairing single occurrences produces the additional $\tfrac12\ln\ln D$.
+The bounds leave the second-order term and the exact integer maximum
+undetermined. Theorem~\ref{thm:finite} has explicit parameters, whereas
+the upper estimates are for sufficiently large degree.
+
+\paragraph{Finite checks.}
+The accompanying program enumerates all labeled simple graphs on one
+through six vertices and checks the domination bound. It also tests
+selected switching, sampling, repair and matching arguments on small
+instances. In particular, on $K_4$ it constructs a matching for each
+of the $18\,928$ tested configurations satisfying the local inequalities,
+including $848$ with negative weights. The program checks selected
+numerical inequalities. The estimates for arbitrary degrees, the
+simultaneous choices and the existence of high-girth examples follow
+entirely from the proofs above.
+
+\section*{Author Contributions and Use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{AA}
+I. Algor and N. Alon,
+\href{https://doi.org/10.1016/0012-365X(89)90073-3}{The star arboricity of graphs},
+\emph{Discrete Math.} \textbf{75} (1989), nos.~1--3, 11--22.
+
+\bibitem{AMR}
+N. Alon, C. McDiarmid and B. Reed,
+\href{https://doi.org/10.1007/BF01305230}{Star arboricity},
+\emph{Combinatorica} \textbf{12} (1992), no.~4, 375--380.
+
+\bibitem{G}
+B. Guiduli,
+\href{https://doi.org/10.1016/0012-365X(95)00342-T}{On incidence coloring and star arboricity of graphs},
+\emph{Discrete Math.} \textbf{163} (1997), nos.~1--3, 275--278.
+\end{thebibliography}
+\end{document}
